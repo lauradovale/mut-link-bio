@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.U.T. – Guia de Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #E8590C;
+    --chumbo-escuro: #252525;
+    --cinza-claro: #f2f2f0;
+    --cinza-medio: #e4e4e2;
+    --branco: #ffffff;
+    --texto-claro: #c8c8c8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--cinza-claro); font-family:'Barlow',sans-serif; font-weight:300; color:var(--chumbo-escuro); }
+
+  .header {
+    background:var(--chumbo-escuro);
+    padding:36px 24px 30px; text-align:center;
+  }
+  .header-logo {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900; font-size:44px;
+    color:var(--laranja); letter-spacing:3px;
+  }
+  .header-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:22px;
+    color:white; margin-top:12px; letter-spacing:1px;
+  }
+  .header-desc {
+    font-size:13px; color:#999; margin-top:8px;
+    line-height:1.7; max-width:440px;
+    margin-left:auto; margin-right:auto;
+  }
+
+  .banner {
+    background:var(--laranja); padding:16px 24px; text-align:center;
+  }
+  .banner p {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:16px; color:white; letter-spacing:1px;
+  }
+
+  .wrap { max-width:680px; margin:0 auto; padding:30px 20px 20px; }
+
+  .sec-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:11px; letter-spacing:4px;
+    text-transform:uppercase; color:var(--laranja);
+    font-weight:600; margin-bottom:6px;
+  }
+  .sec-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900; font-size:28px;
+    color:var(--chumbo-escuro); margin-bottom:6px;
+  }
+  .sec-title span { color:var(--laranja); }
+  .sec-divider { width:40px; height:3px; background:var(--laranja); margin-bottom:20px; }
+
+  /* CARD SIMPLES */
+  .card {
+    background:white; border-radius:2px;
+    overflow:hidden; margin-bottom:16px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card-header {
+    background:var(--chumbo-escuro);
+    padding:14px 20px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .card-icon { font-size:22px; flex-shrink:0; }
+  .card-header-text {}
+  .card-sub {
+    font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--laranja);
+    font-weight:600; margin-bottom:2px;
+  }
+  .card-titulo {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:20px;
+    color:white; letter-spacing:0.5px;
+  }
+  .card-body { padding:20px; }
+  .card-desc {
+    font-size:13.5px; color:#555;
+    line-height:1.75; margin-bottom:14px;
+  }
+
+  /* CAMPO DE TEXTO */
+  .campo {
+    background:var(--cinza-claro);
+    border-left:3px solid var(--laranja);
+    border-radius:0 2px 2px 0;
+    padding:14px 16px; margin-bottom:10px;
+    font-family:'Barlow',sans-serif;
+    font-size:14px; color:var(--chumbo-escuro);
+    line-height:1.7; white-space:pre-line;
+  }
+  .campo-label {
+    font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--laranja);
+    font-weight:700; margin-bottom:6px;
+    display:block;
+  }
+  .campo-nota {
+    font-size:11.5px; color:#aaa;
+    margin-top:8px; line-height:1.6;
+  }
+  .campo-nota strong { color:var(--laranja); }
+
+  /* LISTA DE PASSOS */
+  .passos { display:flex; flex-direction:column; gap:10px; }
+  .passo { display:flex; gap:12px; align-items:flex-start; }
+  .passo-num {
+    background:var(--laranja); color:white;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:13px;
+    width:24px; height:24px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:2px;
+  }
+  .passo-texto { font-size:13.5px; color:var(--chumbo-escuro); line-height:1.65; }
+  .passo-texto strong { font-weight:600; }
+  .passo-texto em { color:var(--laranja); font-style:normal; font-weight:600; }
+
+  /* DICA */
+  .dica {
+    background:rgba(232,89,12,0.07);
+    border-left:3px solid var(--laranja);
+    padding:12px 16px; margin-top:12px;
+    border-radius:0 2px 2px 0;
+  }
+  .dica p { font-size:12.5px; color:#666; line-height:1.65; }
+  .dica strong { color:var(--laranja); }
+
+  /* DESTAQUES */
+  .destaques-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:10px; margin-top:4px;
+  }
+  .destaque-item {
+    background:var(--cinza-claro);
+    border-radius:2px; padding:14px;
+    text-align:center;
+  }
+  .destaque-icon { font-size:22px; margin-bottom:6px; }
+  .destaque-nome {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:14px;
+    color:var(--chumbo-escuro); margin-bottom:3px;
+  }
+  .destaque-desc { font-size:11.5px; color:#888; line-height:1.5; }
+
+  /* POSTS */
+  .posts-bg {
+    background:var(--chumbo-escuro); padding:30px 0;
+  }
+  .posts-inner { max-width:680px; margin:0 auto; padding:0 20px; }
+  .posts-inner .sec-title { color:white; }
+
+  .post-card {
+    background:rgba(255,255,255,0.05);
+    border-radius:2px; padding:18px;
+    margin-bottom:12px;
+    border-left:3px solid var(--laranja);
+  }
+  .post-num {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:11px;
+    letter-spacing:3px; text-transform:uppercase;
+    color:var(--laranja); margin-bottom:4px;
+  }
+  .post-tipo {
+    font-size:10px; color:#666;
+    letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .post-titulo {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:17px;
+    color:white; margin-bottom:8px;
+  }
+  .post-legenda {
+    font-size:13px; color:#ccc;
+    line-height:1.75; white-space:pre-line;
+    margin-bottom:8px;
+  }
+  .post-visual {
+    background:rgba(232,89,12,0.1);
+    border-radius:2px; padding:10px 12px;
+    font-size:11.5px; color:var(--laranja);
+    line-height:1.6;
+  }
+  .post-visual strong { color:var(--laranja); }
+
+  /* FREQUÊNCIA */
+  .freq-box {
+    background:white; border-radius:2px;
+    padding:22px; box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  }
+  .freq-titulo {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900; font-size:20px;
+    color:var(--chumbo-escuro); margin-bottom:14px;
+  }
+  .freq-titulo span { color:var(--laranja); }
+  .freq-item {
+    display:flex; gap:14px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px solid var(--cinza-medio);
+  }
+  .freq-item:last-child { border-bottom:none; padding-bottom:0; }
+  .freq-dia {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:14px;
+    color:var(--laranja); min-width:80px;
+    flex-shrink:0; margin-top:1px;
+  }
+  .freq-conteudo { font-size:13px; color:#555; line-height:1.6; }
+  .freq-conteudo strong { color:var(--chumbo-escuro); font-weight:600; }
+
+  /* REGRAS */
+  .regra {
+    background:white; border-radius:2px;
+    border-left:4px solid var(--laranja);
+    padding:16px; margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+  }
+  .regra-titulo {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:15px;
+    color:var(--laranja); margin-bottom:5px;
+  }
+  .regra p { font-size:13px; color:#555; line-height:1.65; }
+  .regra strong { color:var(--chumbo-escuro); font-weight:600; }
+
+  /* MOTIVAÇÃO */
+  .mot-box {
+    background:var(--laranja);
+    border-radius:2px; padding:24px;
+  }
+  .mot-box h3 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900; font-size:20px;
+    color:white; letter-spacing:1px; margin-bottom:12px;
+  }
+  .mot-box p { font-size:14px; color:rgba(255,255,255,0.9); line-height:1.8; }
+  .mot-box strong { color:white; }
+
+  footer {
+    background:var(--chumbo-escuro);
+    text-align:center; padding:24px;
+  }
+  footer p {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:16px;
+    letter-spacing:2px; color:var(--laranja);
+  }
+  footer small {
+    display:block; font-size:11px;
+    letter-spacing:3px; color:#555;
+    margin-top:3px; text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">M.U.T.</div>
+  <div class="header-title">Guia Completo de Instagram</div>
+  <p class="header-desc">Tudo que você precisa para criar, configurar e começar a postar com confiança — do zero ao primeiro post.</p>
+</div>
+
+<div class="banner">
+  <p>Seu Instagram não precisa ser perfeito. Precisa ser verdadeiro e consistente.</p>
+</div>
+
+<!-- CONFIGURAÇÃO -->
+<div class="wrap">
+  <div class="sec-label">Passo 1</div>
+  <div class="sec-title">Criando e <span>configurando</span> o perfil</div>
+  <div class="sec-divider"></div>
+
+  <!-- NOME DE USUÁRIO -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-header-text">
+        <div class="card-sub">Nome de usuário</div>
+        <div class="card-titulo">Como se chamar no Instagram</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">O nome de usuário aparece na busca e no link do perfil. Escolha algo simples e fácil de lembrar.</p>
+      <span class="campo-label">Opções sugeridas (tente nessa ordem)</span>
+      <div class="campo">@mut.consultoria
+@mutconsultoria
+@mut.negocios
+@mutconexoes
+@consultoria.mut</div>
+      <p class="campo-nota"><strong>Dica:</strong> tente o primeiro. Se já estiver ocupado, vá para o próximo. Evite números no final (ex: mut123) — passa ideia de perfil novo sem credibilidade.</p>
+    </div>
+  </div>
+
+  <!-- NOME DO PERFIL -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">✏️</div>
+      <div class="card-header-text">
+        <div class="card-sub">Nome do perfil</div>
+        <div class="card-titulo">O que aparece em negrito</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">O nome em negrito é indexado pela busca do Instagram — use palavras que seu cliente procura.</p>
+      <span class="campo-label">Nome sugerido</span>
+      <div class="campo">M.U.T. | Consultoria de Negócios</div>
+      <p class="campo-nota"><strong>Por quê:</strong> quem buscar "consultoria de negócios" tem mais chance de encontrar você.</p>
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div class="card-header-text">
+        <div class="card-sub">Biografia</div>
+        <div class="card-titulo">Seu texto de apresentação</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">A bio tem 150 caracteres. Precisa responder em segundos: o que você faz, para quem e o que a pessoa deve fazer.</p>
+      <span class="campo-label">Bio sugerida</span>
+      <div class="campo">🗂️ Organizo negócios que estão no caos
+👥 Processos, equipe e clareza para o dono respirar
+📍 Atendo presencial e online
+👇 Fale comigo</div>
+      <p class="campo-nota"><strong>Personalize:</strong> se quiser adicionar sua cidade, troque a linha de "presencial e online" por ex: "📍 [Sua cidade] e online".</p>
+    </div>
+  </div>
+
+  <!-- LINK -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-header-text">
+        <div class="card-sub">Link na bio</div>
+        <div class="card-titulo">O que colocar por enquanto</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Assim que tiver o link do Typeform pronto, coloque lá. Por enquanto, deixe o link do seu WhatsApp.</p>
+      <span class="campo-label">Link do WhatsApp (substitua o número)</span>
+      <div class="campo">https://wa.me/55119XXXXXXXX</div>
+      <p class="campo-nota"><strong>Como gerar:</strong> acesse wa.me/55 + seu DDD + seu número. Ex: wa.me/5511999990000. Teste antes de colocar na bio.</p>
+    </div>
+  </div>
+
+  <!-- DESTAQUES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">⭕</div>
+      <div class="card-header-text">
+        <div class="card-sub">Stories em destaque</div>
+        <div class="card-titulo">Os 4 destaques essenciais</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Os destaques ficam fixos no seu perfil e são a primeira coisa que o cliente curioso vai clicar. Monte esses 4 assim que tiver os primeiros stories.</p>
+      <div class="destaques-grid">
+        <div class="destaque-item">
+          <div class="destaque-icon">👤</div>
+          <div class="destaque-nome">Quem sou</div>
+          <div class="destaque-desc">Sua história, formação e por que você faz isso</div>
+        </div>
+        <div class="destaque-item">
+          <div class="destaque-icon">🗂️</div>
+          <div class="destaque-nome">Serviços</div>
+          <div class="destaque-desc">O que você oferece e para quem</div>
+        </div>
+        <div class="destaque-item">
+          <div class="destaque-icon">⭐</div>
+          <div class="destaque-nome">Resultados</div>
+          <div class="destaque-desc">Depoimentos e cases (adicione conforme forem chegando)</div>
+        </div>
+        <div class="destaque-item">
+          <div class="destaque-icon">💬</div>
+          <div class="destaque-nome">Fale comigo</div>
+          <div class="destaque-nome" style="font-size:11px;font-weight:300;color:#888;margin-top:3px;">Como contratar, link do diagnóstico</div>
+        </div>
+      </div>
+      <div class="dica" style="margin-top:14px">
+        <p><strong>Por enquanto:</strong> não precisa ter os destaques prontos para começar. Você vai construindo conforme posta. O que importa é o perfil estar configurado.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIMEIROS POSTS -->
+<div class="posts-bg">
+  <div class="posts-inner">
+    <div class="sec-label">Passo 2</div>
+    <div class="sec-title" style="color:white">Os <span style="color:var(--laranja)">primeiros 5 posts</span></div>
+    <div class="sec-divider"></div>
+    <p style="font-size:13px;color:#888;margin-bottom:20px;line-height:1.7">Você não precisa ter 30 posts para começar. Esses 5 já te deixam apresentável e mostram quem você é. Poste 1 por dia na primeira semana.</p>
+
+    <!-- POST 1 -->
+    <div class="post-card">
+      <div class="post-num">Post 01 · Dia 1</div>
+      <div class="post-tipo">🖼️ Imagem com texto · Post de apresentação</div>
+      <div class="post-titulo">Quem é você e por que voltou</div>
+      <div class="post-legenda">Oi! Eu sou [seu nome], sou formada em Administração e estou de volta — com mais clareza, com método e com vontade de verdade.
+
+Criei a M.U.T. Consultoria para ajudar pequenos negócios a saírem do caos: processos bagunçados, equipe sem direção, dono sobrecarregado com tudo.
+
+Se você tem um negócio e sente que algo trava, me chama. Estou aqui pra isso. 🧡
+
+#consultoria #consultoriadenegocios #pequenasempresas #gestao #empreendedorismo</div>
+      <div class="post-visual">🎨 <strong>Visual:</strong> fundo chumbo escuro, seu nome em laranja, logo da M.U.T. Pode fazer no Canva gratuitamente.</div>
+    </div>
+
+    <!-- POST 2 -->
+    <div class="post-card">
+      <div class="post-num">Post 02 · Dia 2</div>
+      <div class="post-tipo">📋 Carrossel · Conteúdo educativo</div>
+      <div class="post-titulo">O sinal de que seu negócio precisa de organização</div>
+      <div class="post-legenda">Slide 1: "5 sinais de que seu negócio precisa de organização urgente"
+Slide 2: Tudo depende só de você
+Slide 3: Funcionário não sabe o que fazer
+Slide 4: Cliente sem resposta rápida
+Slide 5: Você começa o dia sem saber por onde começar
+Slide 6: Não consegue tirar férias nem um dia
+Slide 7: Se identificou? Me chama, vou te ajudar. 👇
+
+Se você se identificou com algum desses, me manda uma mensagem. Vamos conversar!
+
+#gestaoempresarial #organizacao #empreendedor #processos #consultoria</div>
+      <div class="post-visual">🎨 <strong>Visual:</strong> carrossel com fundo chumbo, números em laranja, texto branco. Simples e direto.</div>
+    </div>
+
+    <!-- POST 3 -->
+    <div class="post-card">
+      <div class="post-num">Post 03 · Dia 3</div>
+      <div class="post-tipo">📸 Foto sua · Humanização</div>
+      <div class="post-titulo">Você por trás da marca</div>
+      <div class="post-legenda">Por trás da M.U.T. tem uma mãe de dois, esposa, administradora e apaixonada por ver negócios funcionando de verdade.
+
+Já tentei empreender antes. A vida foi maior algumas vezes. Mas voltei — porque isso faz parte de mim.
+
+Se você também está recomeçando ou tentando estruturar o que construiu com tanto esforço, saiba que você não está sozinha.
+
+É sobre isso que a M.U.T. existe. 🧡
+
+#recomeço #empreendedorismofeminino #consultoria #autenticidade #mulheresquempreende</div>
+      <div class="post-visual">📸 <strong>Visual:</strong> uma foto sua — pode ser casual, em casa mesmo. O que importa é você aparecer. Autenticidade vale mais que produção.</div>
+    </div>
+
+    <!-- POST 4 -->
+    <div class="post-card">
+      <div class="post-num">Post 04 · Dia 4</div>
+      <div class="post-tipo">📋 Carrossel · Conteúdo de valor</div>
+      <div class="post-titulo">Como funciona a consultoria</div>
+      <div class="post-legenda">Slide 1: "Como funciona trabalhar com a M.U.T.?"
+Slide 2: Conversa inicial gratuita de 30 min
+Slide 3: Formulário de diagnóstico do seu negócio
+Slide 4: Visita presencial ou reunião online
+Slide 5: Plano de ação personalizado
+Slide 6: Acompanhamento da implementação
+Slide 7: Resultado: negócio organizado, dono com mais tempo e clareza ✅
+
+Quer saber mais? Link na bio ou me chama no direct! 👇
+
+#metodologia #consultoriadenegocios #gestao #organizacaoempresarial</div>
+      <div class="post-visual">🎨 <strong>Visual:</strong> cada slide com um número e ícone simples. Fundo chumbo, detalhes em laranja.</div>
+    </div>
+
+    <!-- POST 5 -->
+    <div class="post-card">
+      <div class="post-num">Post 05 · Dia 5</div>
+      <div class="post-tipo">🖼️ Imagem com texto · Oferta</div>
+      <div class="post-titulo">Chamada para o primeiro atendimento</div>
+      <div class="post-legenda">Estou com vagas abertas para os primeiros atendimentos da M.U.T. — com condições especiais de lançamento.
+
+Se você tem um negócio e sente que:
+→ Está sobrecarregada(o) com tudo
+→ Sua equipe não tem direção clara
+→ Falta processo e organização
+
+Eu posso te ajudar. 🧡
+
+O primeiro passo é uma conversa gratuita de 30 minutos. Sem compromisso.
+
+Me chama no direct ou clica no link da bio. 👇
+
+#vagas #consultoria #lancamento #organizacao #pequenasempresas</div>
+      <div class="post-visual">🎨 <strong>Visual:</strong> fundo laranja com texto branco e logo da M.U.T. Post de impacto — cor forte chama atenção no feed.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FREQUÊNCIA -->
+<div class="wrap" style="padding-top:30px; padding-bottom:20px">
+  <div class="sec-label">Passo 3</div>
+  <div class="sec-title">Ritmo de <span>postagem</span></div>
+  <div class="sec-divider"></div>
+
+  <div class="freq-box">
+    <div class="freq-titulo">Calendário <span>semanal</span> sustentável</div>
+    <div class="freq-item">
+      <div class="freq-dia">Segunda</div>
+      <div class="freq-conteudo"><strong>Post de conteúdo</strong> — dica, ensinamento, "você sabia que..."</div>
+    </div>
+    <div class="freq-item">
+      <div class="freq-dia">Quarta</div>
+      <div class="freq-conteudo"><strong>Post de humanização</strong> — você, sua rotina, sua história, sua opinião</div>
+    </div>
+    <div class="freq-item">
+      <div class="freq-dia">Sexta</div>
+      <div class="freq-conteudo"><strong>Post de oferta ou resultado</strong> — seus serviços, depoimento, case</div>
+    </div>
+    <div class="freq-item">
+      <div class="freq-dia">Todo dia</div>
+      <div class="freq-conteudo"><strong>Stories</strong> — bastidores, dia a dia, perguntinha, enquete. Não precisa ser elaborado.</div>
+    </div>
+    <div class="dica" style="margin-top:16px">
+      <p><strong>Regra de ouro:</strong> 3 posts por semana consistentes valem muito mais do que 10 posts numa semana e silêncio depois. <strong>Consistência é tudo.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- REGRAS -->
+<div class="wrap" style="padding-top:0; padding-bottom:20px">
+  <div class="sec-label">Não esqueça</div>
+  <div class="sec-title">Regras para <span>não travar</span></div>
+  <div class="sec-divider"></div>
+
+  <div class="regra">
+    <div class="regra-titulo">📱 Canva é sua melhor amiga</div>
+    <p>Acesse canva.com — é gratuito e tem templates prontos. Basta trocar as cores para laranja (#E8590C) e chumbo (#252525) e já fica com a cara da M.U.T.</p>
+  </div>
+  <div class="regra">
+    <div class="regra-titulo">🎯 Não espere o post perfeito</div>
+    <p>Post publicado imperfeito vale mais do que post perfeito que fica em rascunho. <strong>Feito é melhor que perfeito.</strong></p>
+  </div>
+  <div class="regra">
+    <div class="regra-titulo">💬 Responda todo comentário e direct</div>
+    <p>No início, cada interação é ouro. Responda sempre, mesmo que seja só um coração. Isso aumenta o alcance dos seus posts.</p>
+  </div>
+  <div class="regra">
+    <div class="regra-titulo">🙈 Não compare seu início com o meio dos outros</div>
+    <p>Você vai ver perfis com milhares de seguidores. Eles também começaram do zero. <strong>Foque no seu processo.</strong></p>
+  </div>
+  <div class="regra">
+    <div class="regra-titulo">📊 Ignore métricas no primeiro mês</div>
+    <p>Curtidas e seguidores no início são poucos — e isso é completamente normal. O que importa agora é <strong>criar o hábito de postar.</strong></p>
+  </div>
+</div>
+
+<!-- MOTIVAÇÃO -->
+<div class="wrap" style="padding-top:0; padding-bottom:40px">
+  <div class="mot-box">
+    <h3>🧡 Você não precisa de tudo pronto para começar</h3>
+    <p>Perfil criado + bio preenchida + 1 post publicado já é um começo real. <strong>Não existe momento perfeito.</strong> Existe o momento em que você decide que chega de esperar.<br><br>Você já tem logo, serviços, método, formulário, precificação e script de abordagem. <strong>Agora falta só aparecer.</strong></p>
+  </div>
+</div>
+
+<footer>
+  <p>M.U.T. Consultoria de Negócios</p>
+  <small>Instagram · Presença · Conexão</small>
+</footer>
+
+</body>
+</html>
